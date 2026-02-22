@@ -15,5 +15,4 @@ router.get('/proveedor/:proveedorId', pedidoController.getPedidosPorProveedor);
 router.get('/top-proveedores', pedidoController.getTopProveedoresFrecuentes);
 router.patch('/:id/cancelar', pedidoController.markPedidoCancelado);
 
-
 module.exports = router;

@@ -36,6 +36,10 @@ const pedidoSchema = new Schema({
     type: Date,
     default: null,
   },
+  fechaCancelacion: {
+    type: Date,
+    default: null,
+  },
   estado: {
     type: String,
     enum: ['pendiente', 'recibido', 'cancelado'],

@@ -80,6 +80,7 @@ const getAllPedidos = async (req, res) => {
       }
   
       pedido.estado = 'cancelado';
+      pedido.fechaCancelacion = new Date();
       await pedido.save();
   
       res.json({ message: `Pedido con ID ${id} marcado como cancelado.` });
@@ -159,7 +160,7 @@ const getAllPedidos = async (req, res) => {
         Pedido.countDocuments({ estado: 'cancelado' }),
         Pedido.find({ estado: 'cancelado' })
           .populate('proveedorId', 'nombre')
-          .sort({ createdAt: -1 }) // Ordena por createdAt descendente (opcional para cancelados también)
+          .sort({ fechaCancelacion: -1 }) // Ordena por createdAt descendente (opcional para cancelados también)
           .skip(skip)
           .limit(limit)
       ]);
